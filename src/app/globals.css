@@ -82,6 +82,16 @@ main {
   background: var(--primary-dark);
 }
 
+.button-danger {
+  border: 1px solid var(--error);
+  background: var(--surface);
+  color: var(--error);
+}
+
+.button-danger:hover {
+  background: #fef3f2;
+}
+
 .button:disabled {
   opacity: 0.6;
   cursor: default;
@@ -110,6 +120,12 @@ td {
 th {
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 /* Formlar */
