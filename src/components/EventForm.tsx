@@ -26,6 +26,14 @@ export function EventForm() {
         <input name="location" defaultValue={state.values.location} />
       </label>
       <label>
+        Açıklama
+        <textarea
+          name="description"
+          rows={4}
+          defaultValue={state.values.description}
+        />
+      </label>
+      <label>
         Kontenjan
         <input
           name="capacity"

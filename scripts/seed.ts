@@ -9,6 +9,8 @@ const EVENTS = [
     title: "Yapay Zeka Atölyesi",
     inDays: 0,
     location: "İstanbul",
+    description:
+      "Temel kavramlardan uygulamalı örneklere uzanan yarım günlük bir atölye.",
     capacity: 20,
     registered: 12,
     checkedIn: 5,
