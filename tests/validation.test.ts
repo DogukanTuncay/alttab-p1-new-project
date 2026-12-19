@@ -4,9 +4,10 @@ import { validateEvent, validateRegistration } from "@/lib/validation";
 import { validAttendee, validEvent } from "./helpers";
 
 const CAPACITY_ERROR = "Kontenjan 1 veya daha büyük bir tam sayı olmalı.";
+const FIXED_TODAY = "2030-05-20";
 
 function eventErrors(fields: Record<string, unknown>): string[] {
-  const result = validateEvent({ ...validEvent, ...fields });
+  const result = validateEvent({ ...validEvent, ...fields }, FIXED_TODAY);
   return result.ok ? [] : result.errors;
 }
 
@@ -17,16 +18,25 @@ function registrationErrors(fields: Record<string, unknown>): string[] {
 
 describe("etkinlik doğrulama", () => {
   test("geçerli etkinlik kabul edilir", () => {
-    expect(validateEvent(validEvent)).toEqual({ ok: true, value: validEvent });
+    expect(validateEvent(validEvent, FIXED_TODAY)).toEqual({
+      ok: true,
+      value: validEvent,
+    });
   });
 
   test("formdan metin olarak gelen kontenjan sayıya çevrilir", () => {
-    const result = validateEvent({ ...validEvent, capacity: "25" });
+    const result = validateEvent(
+      { ...validEvent, capacity: "25" },
+      FIXED_TODAY,
+    );
     expect(result).toMatchObject({ ok: true, value: { capacity: 25 } });
   });
 
   test("başlığın başındaki ve sonundaki boşluklar silinir", () => {
-    const result = validateEvent({ ...validEvent, title: "  Atölye  " });
+    const result = validateEvent(
+      { ...validEvent, title: "  Atölye  " },
+      FIXED_TODAY,
+    );
     expect(result).toMatchObject({ ok: true, value: { title: "Atölye" } });
   });
 
@@ -44,6 +54,20 @@ describe("etkinlik doğrulama", () => {
       expect(eventErrors({ date })).toEqual(["Geçerli bir tarih girin."]);
     },
   );
+
+  test("geçmiş tarih reddedilir", () => {
+    expect(eventErrors({ date: "2030-05-19" })).toEqual([
+      "Etkinlik tarihi bugünden önce olamaz.",
+    ]);
+  });
+
+  test("bugünün tarihi kabul edilir", () => {
+    expect(eventErrors({ date: FIXED_TODAY })).toEqual([]);
+  });
+
+  test("gelecek tarih kabul edilir", () => {
+    expect(eventErrors({ date: "2030-05-21" })).toEqual([]);
+  });
 
   test("kontenjan 1 olabilir", () => {
     expect(eventErrors({ capacity: 1 })).toEqual([]);

@@ -1,5 +1,5 @@
 // API testleri: Route Handler fonksiyonları sunucu açmadan doğrudan çağrılır.
-import { describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { GET as getEvent } from "@/app/api/events/[id]/route";
 import { POST as postRegistration } from "@/app/api/events/[id]/registrations/route";
 import { GET as getEvents, POST as postEvent } from "@/app/api/events/route";
@@ -14,6 +14,10 @@ import {
 } from "./helpers";
 
 setupTemporaryDatabase();
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const URL = "http://localhost/api";
 
@@ -39,6 +43,24 @@ describe("/api/events", () => {
 
     expect(response.status).toBe(201);
     expect(await response.json()).toMatchObject(validEvent);
+  });
+
+  test("POST geçmiş tarihi reddeder ve bugünü kabul eder", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2030, 4, 20, 12));
+
+    const pastResponse = await postEvent(
+      postRequest(JSON.stringify({ ...validEvent, date: "2030-05-19" })),
+    );
+    expect(pastResponse.status).toBe(400);
+    expect(await pastResponse.json()).toEqual({
+      errors: ["Etkinlik tarihi bugünden önce olamaz."],
+    });
+
+    const todayResponse = await postEvent(
+      postRequest(JSON.stringify(validEvent)),
+    );
+    expect(todayResponse.status).toBe(201);
   });
 
   test("POST geçersiz kontenjanda 400 ve hata mesajı döndürür", async () => {
