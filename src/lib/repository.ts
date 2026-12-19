@@ -95,6 +95,15 @@ export function markCheckedIn(id: number): Registration {
     .get(new Date().toISOString(), id) as Registration;
 }
 
+export function deleteRegistration(id: number): Registration {
+  return getDb()
+    .prepare(
+      `DELETE FROM registrations WHERE id = ?
+       RETURNING ${REGISTRATION_COLUMNS}`,
+    )
+    .get(id) as Registration;
+}
+
 // Örnek veri yüklenmeden önce tabloları boşaltır.
 export function clearAllData(): void {
   getDb().exec("DELETE FROM registrations; DELETE FROM events;");
