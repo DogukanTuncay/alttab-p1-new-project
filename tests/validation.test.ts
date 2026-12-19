@@ -40,6 +40,26 @@ describe("etkinlik doğrulama", () => {
     expect(result).toMatchObject({ ok: true, value: { title: "Atölye" } });
   });
 
+  test("açıklama boş bırakılabilir", () => {
+    const result = validateEvent({ ...validEvent, description: undefined });
+    expect(result).toMatchObject({ ok: true, value: { description: "" } });
+  });
+
+  test("açıklamanın başındaki ve sonundaki boşluklar silinir", () => {
+    const result = validateEvent({ ...validEvent, description: "  Not  " });
+    expect(result).toMatchObject({ ok: true, value: { description: "Not" } });
+  });
+
+  test("500 karakterli açıklama kabul edilir", () => {
+    expect(eventErrors({ description: "a".repeat(500) })).toEqual([]);
+  });
+
+  test("500 karakterden uzun açıklama reddedilir", () => {
+    expect(eventErrors({ description: "a".repeat(501) })).toEqual([
+      "Açıklama en fazla 500 karakter olabilir.",
+    ]);
+  });
+
   test.each(["", "   ", undefined])("boş başlık reddedilir: %j", (title) => {
     expect(eventErrors({ title })).toEqual(["Başlık boş olamaz."]);
   });

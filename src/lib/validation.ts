@@ -14,6 +14,7 @@ export function validateEvent(
   const title = toText(raw.title);
   const date = toText(raw.date);
   const location = toText(raw.location);
+  const description = toText(raw.description);
   const capacity = toNumber(raw.capacity);
   const errors: string[] = [];
 
@@ -24,12 +25,15 @@ export function validateEvent(
     errors.push("Etkinlik tarihi bugünden önce olamaz.");
   }
   if (location === "") errors.push("Yer boş olamaz.");
+  if (description.length > 500) {
+    errors.push("Açıklama en fazla 500 karakter olabilir.");
+  }
   if (!Number.isSafeInteger(capacity) || capacity < 1) {
     errors.push("Kontenjan 1 veya daha büyük bir tam sayı olmalı.");
   }
 
   if (errors.length > 0) return invalid(errors);
-  return { ok: true, value: { title, date, location, capacity } };
+  return { ok: true, value: { title, date, location, description, capacity } };
 }
 
 export function validateRegistration(raw: RawInput): Result<RegistrationInput> {

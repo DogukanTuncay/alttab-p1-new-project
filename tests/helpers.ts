@@ -11,6 +11,7 @@ export const validEvent = {
   title: "Test Etkinliği",
   date: "2030-05-20",
   location: "Ankara",
+  description: "Test etkinliği açıklaması",
   capacity: 2,
 };
 

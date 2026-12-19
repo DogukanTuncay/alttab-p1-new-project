@@ -24,13 +24,16 @@ export default async function EventDetailPage({ params }: Props) {
         {formatDate(event.date)} · {event.location} · Kontenjan:{" "}
         {event.capacity}
       </p>
+      {event.description !== "" && <p>{event.description}</p>}
       <SummaryCard summary={summary} />
 
       <h2>Katılımcı kaydı</h2>
       {summary.available > 0 ? (
         <RegistrationForm eventId={event.id} />
       ) : (
-        <p className="notice">Kontenjan doldu</p>
+        <p className="notice">
+          Bu etkinliğin kontenjanı doldu, yeni kayıt alınamıyor.
+        </p>
       )}
 
       <h2>Katılımcılar</h2>
