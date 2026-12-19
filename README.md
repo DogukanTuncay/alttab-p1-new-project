@@ -30,7 +30,7 @@ Uygulama `http://localhost:3000` adresinde açılır. `npm run seed` **mevcut ve
 
 ```
 src/app/          Sayfalar, Server Actions (actions.ts) ve JSON API (api/)
-src/components/   Formlar, katılımcı listesi ve özet kartı
+src/components/   Formlar, katılımcı listesi, özet kartı ve doluluk rozeti
 src/lib/
   validation.ts   Form ve API doğrulamaları
   services.ts     İş kuralları (kontenjan, check-in)
@@ -38,6 +38,7 @@ src/lib/
   db.ts           Veritabanı bağlantısı ve tablolar
   types.ts        Ortak tipler
   format.ts       Tarih ve saat gösterimi
+  capacity.ts     Doluluk oranı ve "Dolu" / "Az yer kaldı" durumu
   http.ts         API yanıt yardımcıları
 scripts/seed.ts   Örnek veri
 tests/            Testler

@@ -336,6 +336,140 @@ tbody tr:hover {
   font-weight: 600;
 }
 
+/* Rozetler */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge-full {
+  background: var(--color-destructive);
+  color: var(--color-on-destructive);
+}
+
+.badge-low {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Ana sayfa */
+
+.page-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.page-header-row h1,
+.page-header-row p {
+  margin: 0;
+}
+
+.empty-state {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+.event-title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  font-weight: 600;
+}
+
+.capacity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.capacity-count {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.capacity-bar {
+  overflow: hidden;
+  width: 100%;
+  max-width: 160px;
+  height: 6px;
+  margin-top: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-muted);
+}
+
+.capacity-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+}
+
+.capacity-bar-low span {
+  background: var(--color-accent);
+}
+
+.capacity-bar-full span {
+  background: var(--color-destructive);
+}
+
+@media (max-width: 639px) {
+  .event-table thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .event-table tr {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .event-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .event-table td {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: var(--space-2);
+    padding: 0;
+    border: none;
+  }
+
+  .event-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--color-muted-foreground);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .event-table .event-title {
+    display: block;
+    font-size: 1.0625rem;
+  }
+}
+
 /* Özet kartı */
 
 .summary-card {
