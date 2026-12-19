@@ -7,7 +7,10 @@ export type RawInput = Record<string, unknown>;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
-export function validateEvent(raw: RawInput): Result<EventInput> {
+export function validateEvent(
+  raw: RawInput,
+  today: string = currentDateText(),
+): Result<EventInput> {
   const title = toText(raw.title);
   const date = toText(raw.date);
   const location = toText(raw.location);
@@ -16,7 +19,11 @@ export function validateEvent(raw: RawInput): Result<EventInput> {
   const errors: string[] = [];
 
   if (title === "") errors.push("Başlık boş olamaz.");
-  if (!isValidDate(date)) errors.push("Geçerli bir tarih girin.");
+  if (!isValidDate(date)) {
+    errors.push("Geçerli bir tarih girin.");
+  } else if (date < today) {
+    errors.push("Etkinlik tarihi bugünden önce olamaz.");
+  }
   if (location === "") errors.push("Yer boş olamaz.");
   if (description.length > 500) {
     errors.push("Açıklama en fazla 500 karakter olabilir.");
@@ -58,6 +65,14 @@ function toNumber(value: unknown): number {
   if (typeof value === "number") return value;
   const text = toText(value);
   return text === "" ? NaN : Number(text);
+}
+
+function currentDateText(): string {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 // "2026-02-30" gibi takvimde olmayan günleri de reddeder.
