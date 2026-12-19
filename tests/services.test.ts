@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import {
   cancelRegistration,
   checkIn,
+  createEvent,
   getEventDetail,
   listEvents,
   registerAttendee,
@@ -13,6 +14,7 @@ import {
   unwrap,
   setupTemporaryDatabase,
   validAttendee,
+  validEvent,
 } from "./helpers";
 
 setupTemporaryDatabase();
@@ -37,6 +39,26 @@ describe("etkinlikler", () => {
 
     const counts = listEvents().map((item) => item.registeredCount);
     expect(counts).toEqual([1, 0]);
+  });
+
+  test("açıklamalı etkinlik oluşturulur ve detayda döner", () => {
+    const event = unwrap(
+      createEvent({ ...validEvent, description: "Atölye programı" }),
+    );
+
+    expect(event.description).toBe("Atölye programı");
+    expect(unwrap(getEventDetail(event.id)).event.description).toBe(
+      "Atölye programı",
+    );
+  });
+
+  test("açıklama verilmeden etkinlik oluşturulur", () => {
+    const input: Record<string, unknown> = { ...validEvent };
+    delete input.description;
+
+    const event = unwrap(createEvent(input));
+    expect(event.description).toBe("");
+    expect(unwrap(getEventDetail(event.id)).event.description).toBe("");
   });
 });
 
